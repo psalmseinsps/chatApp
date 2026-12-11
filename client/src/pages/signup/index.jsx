@@ -1,22 +1,29 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { SignupUser } from "../../apiCalls/auth.jsx";
 
 function Signup() {
-const [user, setUser] = useState({
+  const [user, setUser] = useState({
     firstName: "",
     lastName: "",
     email: "",
     password: "",
   });
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (formData) => {
-    const data = Object.fromEntries(formData);
-    const nextUser = { ...user, ...data };
+  const onFormSubmit = async (event) => {
+    event.preventDefault();
+    let response = null;
 
-    setUser(nextUser);
-    setSubmitted(true);
-    console.log("Signup User Data:", nextUser);
+    try {
+      response = await SignupUser(user);
+      if (response.success) {
+        alert(response.message);
+      } else {
+        alert(response.message);
+      }
+    } catch (error) {
+      alert(response?.message || error.message);
+    }
   };
 
   return (
@@ -24,44 +31,48 @@ const [user, setUser] = useState({
       <div className="card">
         <h2>Create Account</h2>
 
-        <form action={handleSubmit} method="post">
+        <form onSubmit={onFormSubmit}>
           <div className="form-group">
             <input
-              id="firstname"
               type="text"
               placeholder="First Name"
-              name="firstName"
-              defaultValue={user.firstName}
+              value={user.firstName}
+              onChange={(e) =>
+                setUser({ ...user, firstName: e.target.value })
+              }
             />
           </div>
 
           <div className="form-group">
             <input
-              id="lastname"
               type="text"
               placeholder="Last Name"
-              name="lastName"
-              defaultValue={user.lastName}
+              value={user.lastName}
+              onChange={(e) =>
+                setUser({ ...user, lastName: e.target.value })
+              }
             />
           </div>
 
           <div className="form-group">
             <input
-              id="email"
               type="email"
               placeholder="Email"
-              name="email"
-              defaultValue={user.email}
+              value={user.email}
+              onChange={(e) =>
+                setUser({ ...user, email: e.target.value })
+              }
             />
           </div>
 
           <div className="form-group">
             <input
-              id="password"
               type="password"
               placeholder="Password"
-              name="password"
-              defaultValue={user.password}
+              value={user.password}
+              onChange={(e) =>
+                setUser({ ...user, password: e.target.value })
+              }
             />
           </div>
 
@@ -69,6 +80,7 @@ const [user, setUser] = useState({
             Sign Up
           </button>
         </form>
+
         <p style={{ marginTop: "14px", textAlign: "center" }}>
           Already have an account? <Link to="/login">Login here</Link>
         </p>

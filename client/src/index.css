@@ -1,62 +1,106 @@
-/* src/index.css */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
-
+/********************************************************************
+***************************CSS FOR SIGNUP***************************
+********************************************************************/
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css');
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
 }
 
-body {
-  margin: 0;
-  padding: 0;
-}
 
+/*******************************************************
+*************CSS STYLES FOR LOGIN & SIGNUP**************
+********************************************************/
 .container-page {
   min-height: 100vh;
-  display: flex;
+  width: 100%;
   align-items: center;
+  display: flex;
   justify-content: center;
-  background-image: url("/images/quick-chat-app-background.jpg");
-  background-size: cover;
-  background-position: center;
-  padding: 16px;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(231, 76, 60, 0.7), rgba(231, 76, 60, 0.7)),
+    url("/images/quick-chat-app-background.jpg") center / cover no-repeat,
+    #e74c3c;
 }
 
 .card {
-  background: #ffffff;
-  padding: 28px 32px;
   border-radius: 10px;
-  width: 100%;
-  max-width: 420px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.3);
+  width: min(400px, 100%);
+  padding: 20px 30px;
+  background-color: #ffffff;
 }
 
 .card h2 {
-  margin-top: 0;
-  margin-bottom: 20px;
+  padding: 10px;
   text-align: center;
+  font-size: 26px;
+  font-weight: 600;
 }
 
 .form-group {
-  margin-bottom: 14px;
+  margin-bottom: 5px;
 }
 
-.form-group input {
+form input {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  background-color: #efefef;
+  border: 1px solid transparent;
+  outline: none;
+  padding: 12px 20px;
+  border-radius: 4px;
   font-size: 14px;
 }
 
+form input:focus {
+  border-color: #e74c3c;
+  background-color: #ffffff;
+}
+
 .submit-btn {
-  width: 100%;
-  padding: 11px;
-  border: none;
-  border-radius: 6px;
-  background-color: #2563eb;
+  background-color: #e74c3c;
   color: #ffffff;
-  font-size: 15px;
+  font-size: 16px;
+  outline: none;
+  border-radius: 5px;
+  border: none;
+  padding: 10px 15px;
+  width: 100%;
+  margin-top: 10px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #c0392b;
+}
+
+.submit-btn:focus-visible,
+.card a:focus-visible {
+  outline: 2px solid #2c3e50;
+  outline-offset: 3px;
+}
+
+.card a {
+  color: #4796ff;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .container-page {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 16px 20px;
+  }
 }

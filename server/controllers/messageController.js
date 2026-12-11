@@ -37,4 +37,25 @@ router.post("/new-message", authMiddleware, async (req, res) => {
   }
 });
 
+// @route GET /api/message/get-all-messages/:chatId
+// @desc  Fetch all messages for a specific chat sorted in ascending order by createdAt
+router.get("/get-all-messages/:chatId", authMiddleware, async (req, res) => {
+  try {
+    const allMessages = await Message.find({
+      chatId: req.params.chatId,
+    }).sort({ createdAt: 1 });
+
+    return res.status(200).send({
+      message: "Messages fetched successfully",
+      success: true,
+      data: allMessages,
+    });
+  } catch (error) {
+    return res.status(400).send({
+      message: error.message,
+      success: false,
+    });
+  }
+});
+
 export default router;

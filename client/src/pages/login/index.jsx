@@ -1,21 +1,30 @@
-// src/pages/login/index.js
+// src/pages/login/index.jsx
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { LoginUser } from "../../apiCalls/auth.jsx";
 
 function Login() {
   const [user, setUser] = useState({
     email: "",
     password: "",
   });
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (formData) => {
-    const data = Object.fromEntries(formData);
-    const nextUser = { ...user, ...data };
+  const onFormSubmit = async (event) => {
+    event.preventDefault();
+    let response = null;
 
-    setUser(nextUser);
-    setSubmitted(true);
-    console.log("Login Credentials:", nextUser);
+    try {
+      response = await LoginUser(user);
+      if (response.success) {
+        alert(response.message);
+        localStorage.setItem("token", response.token);
+        window.location.href = "/";
+      } else {
+        alert(response.message);
+      }
+    } catch (error) {
+      alert(response?.message || error.message);
+    }
   };
 
   return (
@@ -23,24 +32,26 @@ function Login() {
       <div className="card">
         <h2>Login to Account</h2>
 
-        <form action={handleSubmit} method="post">
+        <form onSubmit={onFormSubmit}>
           <div className="form-group">
             <input
-              id="email"
-              name="email"
               type="email"
               placeholder="Email"
-              defaultValue={user.email}
+              value={user.email}
+              onChange={(e) =>
+                setUser({ ...user, email: e.target.value })
+              }
             />
           </div>
 
           <div className="form-group">
             <input
-              id="password"
-              name="password"
               type="password"
               placeholder="Password"
-              defaultValue={user.password}
+              value={user.password}
+              onChange={(e) =>
+                setUser({ ...user, password: e.target.value })
+              }
             />
           </div>
 
@@ -49,13 +60,7 @@ function Login() {
           </button>
         </form>
 
-        {submitted && (
-          <p style={{ marginTop: "10px", textAlign: "center" }}>
-            Submitted credentials for {user.email}.
-          </p>
-        )}
-
-        <p style={{ marginTop: "14px", textAlign:"center" }}>
+        <p style={{ marginTop: "14px", textAlign: "center" }}>
           Don&apos;t have an account? <Link to="/signup">Sign up here</Link>
         </p>
       </div>
